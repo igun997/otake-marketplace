@@ -17,7 +17,9 @@
       "otake": ">=0.8.0",
       "icon": "plugins/google-drive/icon.png",
       "screenshots": [
-        "plugins/google-drive/screenshots/1-link-a-folder.png"
+        "plugins/google-drive/screenshots/1-link-a-folder.png",
+        "plugins/google-drive/screenshots/2-its-settings.png",
+        "plugins/google-drive/screenshots/3-what-it-may-do.png"
       ],
       "homepage": "https://github.com/igun997/google-drive-otake#readme"
     }
