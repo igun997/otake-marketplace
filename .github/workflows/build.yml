@@ -1,0 +1,58 @@
+name: List
+
+# A pull request is checked. What is merged is built into index.json, the file Otake reads.
+# The list is built again every day, so that it names the newest release of each plugin.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: list-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build.mjs --check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  build:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # PLUGINS_TOKEN is for a private marketplace: a token that reads the releases of the
+      # private repositories it lists. A public marketplace does not set it.
+      - run: node scripts/build.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.PLUGINS_TOKEN || github.token }}
+      - name: Keep the list
+        run: |
+          if git diff --quiet -- index.json && git ls-files --error-unmatch index.json >/dev/null 2>&1; then
+            echo "The list did not change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git commit -m "Build the list"
+          git push
