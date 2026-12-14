@@ -1,0 +1,12 @@
+{
+  "name": "Motion",
+  "repository": "igun997/motion-otake",
+  "description": "An agent that makes motion videos for social media in any aspect ratio, with a voice-over, and corrects them from your drawings.",
+  "about": "Ask for a video in your own words: what it is about, how long, and which shape (9:16, 1:1, 4:5, 16:9 or any size in pixels). Motion plans it as beats, writes the voice-over and speaks it with Gemini, draws the pictures as SVG, animates them with HyperFrames, checks its own frames, and puts the rendered MP4 in a folder of your workspace.\n\nMotion has a page of its own in the sidebar. It shows the last render and the frames the agent looked at last, with the talk with the agent beside it. To correct a video, stop at a frame, choose Mark up, and draw: an area for what is wrong, an arrow for where something should go, a line for a path, each with a note. The agent finds the elements under your drawing and changes them.\n\nFiles you attach are used in the video: a logo, a picture, footage, a document. Footage, sound and pictures can be cut, cropped, resized, sped up or slowed down, and a picture can be changed by words. Pictures that code draws badly are made by a model: the chat endpoint of your workspace when it makes pictures, else Gemini.\n\nMotion is an agent of its own, not the agent of the workspace. It runs with your workspace's chat model and its own tools. The plugin is a program on the machine that runs Otake, since it starts Node, a browser and FFmpeg: an admin installs it, and Node 22 or later, FFmpeg and Git must be there. It needs a Gemini API key. Signing in to bikinmotion is optional and adds its catalog of hooks, structures and treatments. Needs Otake 0.14.1 or later.",
+  "author": "Otake",
+  "categories": [
+    "video",
+    "agent"
+  ],
+  "homepage": "https://github.com/igun997/motion-otake#readme"
+}

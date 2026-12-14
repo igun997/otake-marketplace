@@ -11,6 +11,7 @@ Anyone can list a plugin here with a pull request.
 | Plugin | What it does |
 | --- | --- |
 | [Google Drive](plugins/google-drive) | Keeps a Google Drive folder and a workspace folder in step, both ways. |
+| [Motion](plugins/motion) | An agent that makes motion videos for social media in any aspect ratio, with a voice-over, and corrects them from your drawings. |
 
 ## List your plugin
 
