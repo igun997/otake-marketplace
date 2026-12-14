@@ -34,7 +34,7 @@
         "video",
         "agent"
       ],
-      "version": "0.2.0",
+      "version": "0.2.2",
       "otake": ">=0.14.1",
       "icon": "plugins/motion/icon.png",
       "screenshots": [
